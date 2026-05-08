@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>软装搭配指南 | 居家装修避坑小站</title>
+    <meta name="description" content="窗帘、灯具、家具、挂画软装搭配指南，专为装修小白整理，配色技巧、尺寸避坑、无主灯设计详解">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #A68A64;
+            --primary-dark: #927758;
+            --bg-light: #F8F5F0;
+            --bg-gray: #E9E9E9;
+            --warning: #E67E22;
+            --success: #27AE60;
+            --text-main: #333333;
+            --text-secondary: #666666;
+            --text-light: #999999;
+            --shadow: 0 2px 8px rgba(0,0,0,0.08);
+            --shadow-hover: 0 4px 16px rgba(0,0,0,0.12);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Noto Sans SC', 'Microsoft YaHei', sans-serif; background-color: var(--bg-light); color: var(--text-main); line-height: 1.6; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 50px; }
+        @media (max-width: 768px) { .container { padding: 0 15px; } }
+        header { position: fixed; top: 0; left: 0; right: 0; background: #fff; box-shadow: var(--shadow); z-index: 1000; }
+        .header-inner { max-width: 1200px; margin: 0 auto; padding: 0 50px; height: 64px; display: flex; align-items: center; justify-content: space-between; }
+        @media (max-width: 768px) { .header-inner { padding: 0 15px; } }
+        .logo { display: flex; align-items: center; gap: 8px; font-size: 20px; font-weight: 700; color: var(--primary); text-decoration: none; }
+        .logo-icon { width: 32px; height: 32px; }
+        nav { display: flex; align-items: center; gap: 32px; }
+        @media (max-width: 992px) { nav { display: none; } }
+        nav a { color: var(--text-secondary); text-decoration: none; font-size: 15px; transition: color 0.2s; position: relative; }
+        nav a:hover { color: var(--primary); }
+        nav a::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px; background: var(--primary); transition: width 0.2s; }
+        nav a:hover::after, nav a.active::after { width: 100%; }
+        nav a.active { color: var(--primary); }
+        .menu-toggle { display: none; width: 32px; height: 32px; background: none; border: none; cursor: pointer; flex-direction: column; justify-content: center; align-items: center; gap: 5px; }
+        @media (max-width: 992px) { .menu-toggle { display: flex; } }
+        .menu-toggle span { width: 24px; height: 2px; background: var(--text-main); transition: all 0.3s; }
+        .mobile-menu { display: none; position: fixed; top: 64px; left: 0; right: 0; background: #fff; box-shadow: var(--shadow); padding: 20px; z-index: 999; }
+        .mobile-menu.active { display: block; }
+        .mobile-menu a { display: block; padding: 12px 0; color: var(--text-main); text-decoration: none; font-size: 16px; border-bottom: 1px solid var(--bg-gray); }
+        .mobile-menu a:last-child { border-bottom: none; }
+        .page-header { margin-top: 64px; padding: 60px 0 40px; background: linear-gradient(135deg, var(--bg-light) 0%, #EDE9E3 100%); text-align: center; }
+        .page-title { font-size: 32px; font-weight: 700; color: var(--primary); margin-bottom: 12px; }
+        .page-desc { font-size: 16px; color: var(--text-secondary); max-width: 600px; margin: 0 auto; }
+        .section { padding: 40px 0; border-bottom: 1px solid var(--bg-gray); }
+        .section:last-child { border-bottom: none; }
+        .section-label { display: inline-flex; align-items: center; gap: 8px; font-size: 20px; font-weight: 700; margin-bottom: 20px; }
+        .section-label.error { color: var(--warning); }
+        .section-label.success { color: var(--success); }
+        .section-label.info { color: var(--primary); }
+        .content-list { list-style: none; }
+        .content-list li { padding: 14px 18px; background: #fff; border-radius: 8px; margin-bottom: 10px; box-shadow: var(--shadow); font-size: 15px; line-height: 1.6; }
+        .content-list li:last-child { margin-bottom: 0; }
+        .highlight-warning { color: var(--warning); font-weight: 700; }
+        .highlight-success { color: var(--success); font-weight: 700; }
+        .table-wrapper { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+        .data-table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 8px; overflow: hidden; box-shadow: var(--shadow); min-width: 500px; }
+        .data-table th, .data-table td { padding: 14px 16px; text-align: left; border-bottom: 1px solid var(--bg-gray); }
+        .data-table th { background: var(--bg-light); font-weight: 600; font-size: 14px; }
+        .data-table td { font-size: 14px; }
+        .data-table tr:last-child td { border-bottom: none; }
+        .data-table tr:hover td { background: #fafafa; }
+        .back-to-top { position: fixed; bottom: 30px; right: 30px; width: 48px; height: 48px; background: var(--primary); color: #fff; border: none; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; opacity: 0; visibility: hidden; transition: all 0.3s; box-shadow: var(--shadow-hover); z-index: 100; }
+        .back-to-top.visible { opacity: 1; visibility: visible; }
+        .back-to-top:hover { background: var(--primary-dark); transform: translateY(-3px); }
+        footer { background: #fff; padding: 40px 0; text-align: center; border-top: 1px solid var(--bg-gray); }
+        .footer-text { font-size: 14px; color: var(--text-light); }
+        .page-bottom { padding: 40px 0; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px; }
+        .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 24px; font-size: 15px; font-weight: 500; border-radius: 8px; text-decoration: none; transition: all 0.2s; cursor: pointer; border: none; }
+        .btn-primary { background: var(--primary); color: #fff; }
+        .btn-primary:hover { background: var(--primary-dark); }
+        .btn-secondary { background: var(--bg-gray); color: var(--primary); }
+        .btn-secondary:hover { background: #ddd; }
+        .related-links { display: flex; gap: 12px; flex-wrap: wrap; }
+        .related-link { padding: 8px 16px; background: var(--bg-light); border-radius: 8px; text-decoration: none; color: var(--primary); font-size: 14px; transition: all 0.2s; }
+        .related-link:hover { background: var(--primary); color: #fff; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-inner">
+            <a href="index.html" class="logo">
+                <svg class="logo-icon" viewBox="0 0 32 32" fill="none"><path d="M16 2L2 14H6V28H26V14H30L16 2Z" fill="#A68A64"/><path d="M12 28V20H20V28" stroke="#F8F5F0" stroke-width="2"/></svg>
+                装修避坑小站
+            </a>
+            <nav>
+                <a href="index.html">首页</a>
+                <a href="doors-windows.html">门窗避坑</a>
+                <a href="materials.html">建材避坑</a>
+                <a href="appliances.html">家电选购</a>
+                <a href="furnishing.html" class="active">软装搭配</a>
+                <a href="budget-size.html">预算尺寸</a>
+            </nav>
+            <button class="menu-toggle" id="menuToggle" aria-label="菜单"><span></span><span></span><span></span></button>
+        </div>
+    </header>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="index.html">首页</a>
+        <a href="doors-windows.html">门窗避坑</a>
+        <a href="materials.html">建材避坑</a>
+        <a href="appliances.html">家电选购</a>
+        <a href="furnishing.html">软装搭配</a>
+        <a href="budget-size.html">预算尺寸</a>
+    </div>
+
+    <main>
+        <div class="page-header">
+            <div class="container">
+                <h1 class="page-title">🛋️ 软装搭配指南</h1>
+                <p class="page-desc">专为装修小白整理，窗帘、灯具、家具、挂画配色与尺寸避坑</p>
+            </div>
+        </div>
+
+        <div class="container">
+            <section class="section">
+                <div class="section-label error">❌ 避坑黑名单</div>
+                <ul class="content-list">
+                    <li>窗帘<span class="highlight-warning">褶皱倍数</span>买1.5倍，窗帘拉起来平摊显小气，立体感差</li>
+                    <li>选<span class="highlight-warning">拼色窗帘</span>，颜色搭配不好显土气，不好搭配家具</li>
+                    <li>无主灯设计<span class="highlight-warning">只装筒灯</span>，没有射灯洗墙效果，灯光平淡没有层次</li>
+                    <li>灯具选<span class="highlight-warning">复杂水晶吊灯</span>，积灰难清理，价格贵还压低层高</li>
+                    <li>沙发选<span class="highlight-warning">L型大沙发</span>，小客厅放不下，显得拥挤走不开</li>
+                    <li>茶几选<span class="highlight-warning">大尺寸玻璃茶几</span>，容易显廉价，玻璃面易留水印</li>
+                    <li>挂画<span class="highlight-warning">挂得太高</span>，视觉重心偏高，显得空间矮</li>
+                    <li>地毯选<span class="highlight-warning">深色大图案</span>，让空间显小，不好搭配</li>
+                    <li>抱枕颜色<span class="highlight-warning">与窗帘颜色割裂</span>，整体感差，显杂乱</li>
+                    <li>床头<span class="highlight-warning">不装壁灯</span>，吊灯位置没算好，起夜灯光刺眼</li>
+                </ul>
+            </section>
+
+            <section class="section">
+                <div class="section-label success">✅ 正确做法</div>
+                <ul class="content-list">
+                    <li>窗帘褶皱选<span class="highlight-success">2倍</span>，立体感强，拉起来有自然垂坠效果</li>
+                    <li>窗帘颜色选<span class="highlight-success">与墙面或沙发同色系</span>，整体感强不出错</li>
+                    <li>无主灯设计组合：<span class="highlight-success">筒灯（基础照明）+ 射灯（重点照明）+ 灯带（氛围照明）</span></li>
+                    <li>灯具选择：客厅选<span class="highlight-success">简约吸顶灯或明装筒灯</span>，卧室选吊灯或壁灯</li>
+                    <li>沙发大小：<span class="highlight-success">占客厅宽度1/3-1/2</span>，留出通道至少60cm</li>
+                    <li>茶几选<span class="highlight-success">简约细腿茶几</span>，视觉上轻盈显空间大</li>
+                    <li>挂画高度：画中心在<span class="highlight-success">视平线高度（150cm）</span>左右</li>
+                    <li>地毯选<span class="highlight-success">浅色或几何图案</span>，增加空间层次感</li>
+                </ul>
+            </section>
+
+            <section class="section">
+                <div class="section-label info">💰 预算参考</div>
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <thead>
+                            <tr><th>品类</th><th>价格区间</th><th>选购要点</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>窗帘（布艺）</td>
+                                <td><span class="highlight-warning">80-200元/米</span></td>
+                                <td>含布料、加工、轨道，高精密遮光布更贵</td>
+                            </tr>
+                            <tr>
+                                <td>窗帘（电动）</td>
+                                <td><span class="highlight-warning">300-600元/套</span></td>
+                                <td>含电机、轨道、遥控</td>
+                            </tr>
+                            <tr>
+                                <td>射灯（单个）</td>
+                                <td><span class="highlight-warning">30-100元/个</span></td>
+                                <td>嵌入式需配合轻钢龙骨吊顶</td>
+                            </tr>
+                            <tr>
+                                <td>筒灯（单个）</td>
+                                <td><span class="highlight-warning">20-60元/个</span></td>
+                                <td>开孔7.5cm或9cm两种规格</td>
+                            </tr>
+                            <tr>
+                                <td>灯带（米）</td>
+                                <td><span class="highlight-warning">20-50元/米</span></td>
+                                <td>需配合型材槽安装</td>
+                            </tr>
+                            <tr>
+                                <td>客厅吸顶灯</td>
+                                <td><span class="highlight-warning">300-800元</span></td>
+                                <td>简约风格，LED光源，遥控调光</td>
+                            </tr>
+                            <tr>
+                                <td>卧室吊灯</td>
+                                <td><span class="highlight-warning">200-500元</span></td>
+                                <td>直径30-50cm，线长可调节</td>
+                            </tr>
+                            <tr>
+                                <td>沙发（布艺）</td>
+                                <td><span class="highlight-warning">3000-6000元</span></td>
+                                <td>三人位，适合20㎡以下客厅</td>
+                            </tr>
+                            <tr>
+                                <td>沙发（皮艺）</td>
+                                <td><span class="highlight-warning">6000-15000元</span></td>
+                                <td>头层牛皮，舒适度高</td>
+                            </tr>
+                            <tr>
+                                <td>茶几</td>
+                                <td><span class="highlight-warning">800-2500元</span></td>
+                                <td>实木或岩板台面，细腿设计</td>
+                            </tr>
+                            <tr>
+                                <td>餐桌</td>
+                                <td><span class="highlight-warning">1500-4000元</span></td>
+                                <td>实木或岩板，1.4-1.6m适合4-6人</td>
+                            </tr>
+                            <tr>
+                                <td>床（布艺）</td>
+                                <td><span class="highlight-warning">2000-5000元</span></td>
+                                <td>含床头箱体，适合15㎡以下卧室</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="section-label info">📏 尺寸标准</div>
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <thead>
+                            <tr><th>品类</th><th>标准尺寸</th><th>预留建议</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>窗帘（高度）</td>
+                                <td><span class="highlight-success">离地2-3cm</span></td>
+                                <td>太高漏光，太低拖地</td>
+                            </tr>
+                            <tr>
+                                <td>窗帘（宽度）</td>
+                                <td><span class="highlight-success">窗户宽×2倍褶皱</span></td>
+                                <td>窗户1.5m宽则需3m布</td>
+                            </tr>
+                            <tr>
+                                <td>窗帘杆/轨道</td>
+                                <td><span class="highlight-success">窗户宽+20-30cm</span></td>
+                                <td>两边各延伸10-15cm遮光</td>
+                            </tr>
+                            <tr>
+                                <td>沙发（三人位）</td>
+                                <td><span class="highlight-success">宽200-220cm × 深85-95cm</span></td>
+                                <td>客厅开间≥3.5m可放三人沙发</td>
+                            </tr>
+                            <tr>
+                                <td>茶几</td>
+                                <td><span class="highlight-success">长100-130cm × 宽50-60cm</span></td>
+                                <td>茶几与沙发间距40-50cm</td>
+                            </tr>
+                            <tr>
+                                <td>餐桌（4人）</td>
+                                <td><span class="highlight-success">120-140cm × 70-80cm</span></td>
+                                <td>餐椅占60cm过道</td>
+                            </tr>
+                            <tr>
+                                <td>餐桌（6人）</td>
+                                <td><span class="highlight-success">140-160cm × 80-90cm</span></td>
+                                <td>餐厅开间≥3m</td>
+                            </tr>
+                            <tr>
+                                <td>床（1.5米）</td>
+                                <td><span class="highlight-success">150cm × 200cm</span></td>
+                                <td>卧室至少12㎡</td>
+                            </tr>
+                            <tr>
+                                <td>床（1.8米）</td>
+                                <td><span class="highlight-success">180cm × 200cm</span></td>
+                                <td>卧室至少15㎡</td>
+                            </tr>
+                            <tr>
+                                <td>床头柜</td>
+                                <td><span class="highlight-success">宽45-50cm × 深40-45cm</span></td>
+                                <td>高度与床垫齐平约55-60cm</td>
+                            </tr>
+                            <tr>
+                                <td>衣柜深度</td>
+                                <td><span class="highlight-success">55-60cm</span></td>
+                                <td>平开门需留出60cm开门空间</td>
+                            </tr>
+                            <tr>
+                                <td>书桌</td>
+                                <td><span class="highlight-success">长120-160cm × 宽60-70cm</span></td>
+                                <td>高度72-75cm</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <div class="page-bottom">
+                <a href="index.html" class="btn btn-secondary">← 返回首页</a>
+                <div class="related-links">
+                    <a href="doors-windows.html" class="related-link">门窗避坑</a>
+                    <a href="materials.html" class="related-link">建材避坑</a>
+                    <a href="appliances.html" class="related-link">家电选购</a>
+                    <a href="budget-size.html" class="related-link">预算尺寸</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p class="footer-text">专注装修小白干货 · 无广告无推销 · 只做实用避坑指南</p>
+        </div>
+    </footer>
+
+    <button class="back-to-top" id="backToTop" aria-label="回到顶部">↑</button>
+
+    <script>
+        const menuToggle = document.getElementById('menuToggle');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const backToTop = document.getElementById('backToTop');
+        menuToggle.addEventListener('click', () => mobileMenu.classList.toggle('active'));
+        window.addEventListener('scroll', () => { backToTop.classList.toggle('visible', window.scrollY > 300); });
+        backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    </script>
+</body>
+</html>

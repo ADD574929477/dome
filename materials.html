@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>建材避坑指南 | 居家装修避坑小站</title>
+    <meta name="description" content="瓷砖、地板、乳胶漆、防水、水电材料避坑指南，专为装修小白整理，分辨好坏、施工工艺、商家套路全拆解">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #A68A64;
+            --primary-dark: #927758;
+            --bg-light: #F8F5F0;
+            --bg-gray: #E9E9E9;
+            --warning: #E67E22;
+            --success: #27AE60;
+            --text-main: #333333;
+            --text-secondary: #666666;
+            --text-light: #999999;
+            --shadow: 0 2px 8px rgba(0,0,0,0.08);
+            --shadow-hover: 0 4px 16px rgba(0,0,0,0.12);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Noto Sans SC', 'Microsoft YaHei', sans-serif; background-color: var(--bg-light); color: var(--text-main); line-height: 1.6; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 50px; }
+        @media (max-width: 768px) { .container { padding: 0 15px; } }
+        header { position: fixed; top: 0; left: 0; right: 0; background: #fff; box-shadow: var(--shadow); z-index: 1000; }
+        .header-inner { max-width: 1200px; margin: 0 auto; padding: 0 50px; height: 64px; display: flex; align-items: center; justify-content: space-between; }
+        @media (max-width: 768px) { .header-inner { padding: 0 15px; } }
+        .logo { display: flex; align-items: center; gap: 8px; font-size: 20px; font-weight: 700; color: var(--primary); text-decoration: none; }
+        .logo-icon { width: 32px; height: 32px; }
+        nav { display: flex; align-items: center; gap: 32px; }
+        @media (max-width: 992px) { nav { display: none; } }
+        nav a { color: var(--text-secondary); text-decoration: none; font-size: 15px; transition: color 0.2s; position: relative; }
+        nav a:hover { color: var(--primary); }
+        nav a::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px; background: var(--primary); transition: width 0.2s; }
+        nav a:hover::after, nav a.active::after { width: 100%; }
+        nav a.active { color: var(--primary); }
+        .menu-toggle { display: none; width: 32px; height: 32px; background: none; border: none; cursor: pointer; flex-direction: column; justify-content: center; align-items: center; gap: 5px; }
+        @media (max-width: 992px) { .menu-toggle { display: flex; } }
+        .menu-toggle span { width: 24px; height: 2px; background: var(--text-main); transition: all 0.3s; }
+        .mobile-menu { display: none; position: fixed; top: 64px; left: 0; right: 0; background: #fff; box-shadow: var(--shadow); padding: 20px; z-index: 999; }
+        .mobile-menu.active { display: block; }
+        .mobile-menu a { display: block; padding: 12px 0; color: var(--text-main); text-decoration: none; font-size: 16px; border-bottom: 1px solid var(--bg-gray); }
+        .mobile-menu a:last-child { border-bottom: none; }
+        .page-header { margin-top: 64px; padding: 60px 0 40px; background: linear-gradient(135deg, var(--bg-light) 0%, #EDE9E3 100%); text-align: center; }
+        .page-title { font-size: 32px; font-weight: 700; color: var(--primary); margin-bottom: 12px; }
+        .page-desc { font-size: 16px; color: var(--text-secondary); max-width: 600px; margin: 0 auto; }
+        .section { padding: 40px 0; border-bottom: 1px solid var(--bg-gray); }
+        .section:last-child { border-bottom: none; }
+        .section-label { display: inline-flex; align-items: center; gap: 8px; font-size: 20px; font-weight: 700; margin-bottom: 20px; }
+        .section-label.error { color: var(--warning); }
+        .section-label.success { color: var(--success); }
+        .section-label.info { color: var(--primary); }
+        .content-list { list-style: none; }
+        .content-list li { padding: 14px 18px; background: #fff; border-radius: 8px; margin-bottom: 10px; box-shadow: var(--shadow); font-size: 15px; line-height: 1.6; }
+        .content-list li:last-child { margin-bottom: 0; }
+        .highlight-warning { color: var(--warning); font-weight: 700; }
+        .highlight-success { color: var(--success); font-weight: 700; }
+        .table-wrapper { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+        .data-table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 8px; overflow: hidden; box-shadow: var(--shadow); min-width: 500px; }
+        .data-table th, .data-table td { padding: 14px 16px; text-align: left; border-bottom: 1px solid var(--bg-gray); }
+        .data-table th { background: var(--bg-light); font-weight: 600; font-size: 14px; }
+        .data-table td { font-size: 14px; }
+        .data-table tr:last-child td { border-bottom: none; }
+        .data-table tr:hover td { background: #fafafa; }
+        .back-to-top { position: fixed; bottom: 30px; right: 30px; width: 48px; height: 48px; background: var(--primary); color: #fff; border: none; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; opacity: 0; visibility: hidden; transition: all 0.3s; box-shadow: var(--shadow-hover); z-index: 100; }
+        .back-to-top.visible { opacity: 1; visibility: visible; }
+        .back-to-top:hover { background: var(--primary-dark); transform: translateY(-3px); }
+        footer { background: #fff; padding: 40px 0; text-align: center; border-top: 1px solid var(--bg-gray); }
+        .footer-text { font-size: 14px; color: var(--text-light); }
+        .page-bottom { padding: 40px 0; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px; }
+        .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 24px; font-size: 15px; font-weight: 500; border-radius: 8px; text-decoration: none; transition: all 0.2s; cursor: pointer; border: none; }
+        .btn-primary { background: var(--primary); color: #fff; }
+        .btn-primary:hover { background: var(--primary-dark); }
+        .btn-secondary { background: var(--bg-gray); color: var(--primary); }
+        .btn-secondary:hover { background: #ddd; }
+        .related-links { display: flex; gap: 12px; flex-wrap: wrap; }
+        .related-link { padding: 8px 16px; background: var(--bg-light); border-radius: 8px; text-decoration: none; color: var(--primary); font-size: 14px; transition: all 0.2s; }
+        .related-link:hover { background: var(--primary); color: #fff; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-inner">
+            <a href="index.html" class="logo">
+                <svg class="logo-icon" viewBox="0 0 32 32" fill="none"><path d="M16 2L2 14H6V28H26V14H30L16 2Z" fill="#A68A64"/><path d="M12 28V20H20V28" stroke="#F8F5F0" stroke-width="2"/></svg>
+                装修避坑小站
+            </a>
+            <nav>
+                <a href="index.html">首页</a>
+                <a href="doors-windows.html">门窗避坑</a>
+                <a href="materials.html" class="active">建材避坑</a>
+                <a href="appliances.html">家电选购</a>
+                <a href="furnishing.html">软装搭配</a>
+                <a href="budget-size.html">预算尺寸</a>
+            </nav>
+            <button class="menu-toggle" id="menuToggle" aria-label="菜单"><span></span><span></span><span></span></button>
+        </div>
+    </header>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="index.html">首页</a>
+        <a href="doors-windows.html">门窗避坑</a>
+        <a href="materials.html">建材避坑</a>
+        <a href="appliances.html">家电选购</a>
+        <a href="furnishing.html">软装搭配</a>
+        <a href="budget-size.html">预算尺寸</a>
+    </div>
+
+    <main>
+        <div class="page-header">
+            <div class="container">
+                <h1 class="page-title">🧱 建材避坑指南</h1>
+                <p class="page-desc">专为装修小白整理，瓷砖、地板、乳胶漆、防水、水电材料全覆盖</p>
+            </div>
+        </div>
+
+        <div class="container">
+            <section class="section">
+                <div class="section-label error">❌ 避坑黑名单</div>
+                <ul class="content-list">
+                    <li>瓷砖不区分<span class="highlight-warning">优等品和合格品</span>，两者价格差30%但肉眼看不出</li>
+                    <li>瓷砖腰线、花片按<span class="highlight-warning">单片高价</span>卖，全屋加起来多花几千元</li>
+                    <li>防水涂料只刷<span class="highlight-warning">一遍</span>或厚度不达标，闭水试验时渗漏</li>
+                    <li>水管走顶<span class="highlight-warning">不用管卡固定</span>，用水时管道震动噪音大</li>
+                    <li>电线不分<span class="highlight-warning">普通插座、空调、照明</span>回路，全部用2.5平方</li>
+                    <li>乳胶漆不写<span class="highlight-warning">具体型号</span>，用工程漆冒充家用漆</li>
+                    <li>地板不写<span class="highlight-warning">安装费和踢脚线费用</span>，后期另外加钱</li>
+                    <li>瓷砖铺贴<span class="highlight-warning">不对纹不对缝</span>，铺完才发现花纹乱了</li>
+                    <li>水泥沙子<span class="highlight-warning">标号不达标</span>（325#当425#用），粘结强度不够</li>
+                    <li>板材<span class="highlight-warning">不写环保等级</span>，E1、E0、非标混卖</li>
+                </ul>
+            </section>
+
+            <section class="section">
+                <div class="section-label success">✅ 正确做法</div>
+                <ul class="content-list">
+                    <li>瓷砖认准<span class="highlight-success">优等品</span>，包装上必须有"优等品"三个字</li>
+                    <li>买瓷砖前让商家出<span class="highlight-success">排版图</span>，确认对纹方案再下单</li>
+                    <li>防水施工标准：<span class="highlight-success">墙面刷2遍、地面刷3遍，厚度≥1.5mm</span></li>
+                    <li>闭水试验必须做<span class="highlight-success">48小时</span>，水位下降≤2cm才算合格</li>
+                    <li>电线回路分配：<span class="highlight-success">照明2.5㎡、普通插座2.5㎡、厨房4㎡、空调4㎡、热水器4㎡</span></li>
+                    <li>乳胶漆签合同写清楚<span class="highlight-success">品牌、型号、系列</span>，防止掉包</li>
+                    <li>地板报价要含：<span class="highlight-success">地板、防潮垫、踢脚线、扣条、安装费</span></li>
+                    <li>水管打压测试：<span class="highlight-success">0.8MPa压力保持30分钟</span>，压降≤0.05MPa合格</li>
+                </ul>
+            </section>
+
+            <section class="section">
+                <div class="section-label info">💰 预算参考</div>
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <thead>
+                            <tr><th>品类</th><th>价格区间</th><th>选购要点</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>瓷砖（墙砖）</td>
+                                <td><span class="highlight-warning">30-80元/㎡</span></td>
+                                <td>瓷片30-50元/㎡，全瓷50-80元/㎡</td>
+                            </tr>
+                            <tr>
+                                <td>瓷砖（地砖）</td>
+                                <td><span class="highlight-warning">50-200元/㎡</span></td>
+                                <td>普通抛釉50-100元/㎡，品牌仿古/大理石100-200元/㎡</td>
+                            </tr>
+                            <tr>
+                                <td>强化复合地板</td>
+                                <td><span class="highlight-warning">80-150元/㎡</span></td>
+                                <td>包安装和踢脚线，含防潮垫</td>
+                            </tr>
+                            <tr>
+                                <td>多层实木地板</td>
+                                <td><span class="highlight-warning">150-300元/㎡</span></td>
+                                <td>含安装，选择ENF级或E0级</td>
+                            </tr>
+                            <tr>
+                                <td>乳胶漆（国产）</td>
+                                <td><span class="highlight-warning">200-500元/桶</span></td>
+                                <td>5L装，可刷40㎡两遍</td>
+                            </tr>
+                            <tr>
+                                <td>乳胶漆（进口）</td>
+                                <td><span class="highlight-warning">400-800元/桶</span></td>
+                                <td>5L装，环保性能更好</td>
+                            </tr>
+                            <tr>
+                                <td>防水涂料</td>
+                                <td><span class="highlight-warning">150-300元/桶</span></td>
+                                <td>卫生间墙面+地面，约需2桶</td>
+                            </tr>
+                            <tr>
+                                <td>水管（伟星/日丰）</td>
+                                <td><span class="highlight-warning">50-80元/㎡</span></td>
+                                <td>含配件，含安装，含打压测试</td>
+                            </tr>
+                            <tr>
+                                <td>电线（国标）</td>
+                                <td><span class="highlight-warning">2-4元/米</span></td>
+                                <td>100㎡约需200-300米</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="section-label info">📏 尺寸标准</div>
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <thead>
+                            <tr><th>品类</th><th>标准尺寸</th><th>备注</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>墙砖（瓷片）</td>
+                                <td><span class="highlight-success">300×300mm / 300×600mm</span></td>
+                                <td>厨卫墙砖常用规格</td>
+                            </tr>
+                            <tr>
+                                <td>地砖（厨房卫生间）</td>
+                                <td><span class="highlight-success">300×300mm / 400×400mm</span></td>
+                                <td>防滑性能要好</td>
+                            </tr>
+                            <tr>
+                                <td>客厅地砖</td>
+                                <td><span class="highlight-success">800×800mm / 600×1200mm</span></td>
+                                <td>大规格显大气，小户型800×800更合适</td>
+                            </tr>
+                            <tr>
+                                <td>地板（实木/复合）</td>
+                                <td><span class="highlight-success">1210×165mm / 910×125mm</span></td>
+                                <td>标准规格，铺设方向与长边平行</td>
+                            </tr>
+                            <tr>
+                                <td>踢脚线高度</td>
+                                <td><span class="highlight-success">6-8cm</span></td>
+                                <td>简约风格选6cm，欧式可选8-10cm</td>
+                            </tr>
+                            <tr>
+                                <td>门槛石厚度</td>
+                                <td><span class="highlight-success">2-3cm</span></td>
+                                <td>大理石或人造石材质</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <div class="page-bottom">
+                <a href="index.html" class="btn btn-secondary">← 返回首页</a>
+                <div class="related-links">
+                    <a href="doors-windows.html" class="related-link">门窗避坑</a>
+                    <a href="appliances.html" class="related-link">家电选购</a>
+                    <a href="furnishing.html" class="related-link">软装搭配</a>
+                    <a href="budget-size.html" class="related-link">预算尺寸</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p class="footer-text">专注装修小白干货 · 无广告无推销 · 只做实用避坑指南</p>
+        </div>
+    </footer>
+
+    <button class="back-to-top" id="backToTop" aria-label="回到顶部">↑</button>
+
+    <script>
+        const menuToggle = document.getElementById('menuToggle');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const backToTop = document.getElementById('backToTop');
+        menuToggle.addEventListener('click', () => mobileMenu.classList.toggle('active'));
+        window.addEventListener('scroll', () => { backToTop.classList.toggle('visible', window.scrollY > 300); });
+        backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    </script>
+</body>
+</html>

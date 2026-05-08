@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>装修预算与全屋尺寸汇总 | 居家装修避坑小站</title>
+    <meta name="description" content="装修预算报价表、全屋各区域标准尺寸参考，小白直接抄不用自己算，简装/精装/轻奢档次预算分配详解">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #A68A64;
+            --primary-dark: #927758;
+            --bg-light: #F8F5F0;
+            --bg-gray: #E9E9E9;
+            --warning: #E67E22;
+            --success: #27AE60;
+            --text-main: #333333;
+            --text-secondary: #666666;
+            --text-light: #999999;
+            --shadow: 0 2px 8px rgba(0,0,0,0.08);
+            --shadow-hover: 0 4px 16px rgba(0,0,0,0.12);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Noto Sans SC', 'Microsoft YaHei', sans-serif; background-color: var(--bg-light); color: var(--text-main); line-height: 1.6; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 50px; }
+        @media (max-width: 768px) { .container { padding: 0 15px; } }
+        header { position: fixed; top: 0; left: 0; right: 0; background: #fff; box-shadow: var(--shadow); z-index: 1000; }
+        .header-inner { max-width: 1200px; margin: 0 auto; padding: 0 50px; height: 64px; display: flex; align-items: center; justify-content: space-between; }
+        @media (max-width: 768px) { .header-inner { padding: 0 15px; } }
+        .logo { display: flex; align-items: center; gap: 8px; font-size: 20px; font-weight: 700; color: var(--primary); text-decoration: none; }
+        .logo-icon { width: 32px; height: 32px; }
+        nav { display: flex; align-items: center; gap: 32px; }
+        @media (max-width: 992px) { nav { display: none; } }
+        nav a { color: var(--text-secondary); text-decoration: none; font-size: 15px; transition: color 0.2s; position: relative; }
+        nav a:hover { color: var(--primary); }
+        nav a::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px; background: var(--primary); transition: width 0.2s; }
+        nav a:hover::after, nav a.active::after { width: 100%; }
+        nav a.active { color: var(--primary); }
+        .menu-toggle { display: none; width: 32px; height: 32px; background: none; border: none; cursor: pointer; flex-direction: column; justify-content: center; align-items: center; gap: 5px; }
+        @media (max-width: 992px) { .menu-toggle { display: flex; } }
+        .menu-toggle span { width: 24px; height: 2px; background: var(--text-main); transition: all 0.3s; }
+        .mobile-menu { display: none; position: fixed; top: 64px; left: 0; right: 0; background: #fff; box-shadow: var(--shadow); padding: 20px; z-index: 999; }
+        .mobile-menu.active { display: block; }
+        .mobile-menu a { display: block; padding: 12px 0; color: var(--text-main); text-decoration: none; font-size: 16px; border-bottom: 1px solid var(--bg-gray); }
+        .mobile-menu a:last-child { border-bottom: none; }
+        .page-header { margin-top: 64px; padding: 60px 0 40px; background: linear-gradient(135deg, var(--bg-light) 0%, #EDE9E3 100%); text-align: center; }
+        .page-title { font-size: 32px; font-weight: 700; color: var(--primary); margin-bottom: 12px; }
+        .page-desc { font-size: 16px; color: var(--text-secondary); max-width: 600px; margin: 0 auto; }
+        .section { padding: 40px 0; border-bottom: 1px solid var(--bg-gray); }
+        .section:last-child { border-bottom: none; }
+        .section-label { display: inline-flex; align-items: center; gap: 8px; font-size: 20px; font-weight: 700; margin-bottom: 20px; }
+        .section-label.error { color: var(--warning); }
+        .section-label.success { color: var(--success); }
+        .section-label.info { color: var(--primary); }
+        .two-columns { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; }
+        @media (max-width: 768px) { .two-columns { grid-template-columns: 1fr; } }
+        .column-card { background: #fff; border-radius: 8px; padding: 28px; box-shadow: var(--shadow); }
+        .column-title { font-size: 20px; font-weight: 700; color: var(--text-main); margin-bottom: 20px; }
+        .table-wrapper { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+        .data-table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 8px; overflow: hidden; box-shadow: var(--shadow); min-width: 500px; }
+        .data-table th, .data-table td { padding: 14px 16px; text-align: left; border-bottom: 1px solid var(--bg-gray); }
+        .data-table th { background: var(--bg-light); font-weight: 600; font-size: 14px; }
+        .data-table td { font-size: 14px; }
+        .data-table tr:last-child td { border-bottom: none; }
+        .data-table tr:hover td { background: #fafafa; }
+        .highlight-warning { color: var(--warning); font-weight: 700; }
+        .highlight-success { color: var(--success); font-weight: 700; }
+        .warning-list { list-style: none; }
+        .warning-list li { padding: 10px 14px; background: #fff3eb; border-left: 3px solid var(--warning); margin-bottom: 8px; border-radius: 0 4px 4px 0; font-size: 14px; }
+        .warning-list li:last-child { margin-bottom: 0; }
+        .action-buttons { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+        .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 24px; font-size: 15px; font-weight: 500; border-radius: 8px; text-decoration: none; transition: all 0.2s; cursor: pointer; border: none; }
+        .btn-primary { background: var(--primary); color: #fff; }
+        .btn-primary:hover { background: var(--primary-dark); }
+        .btn-secondary { background: var(--bg-gray); color: var(--primary); }
+        .btn-secondary:hover { background: #ddd; }
+        .copy-btn { padding: 6px 12px; background: var(--bg-gray); border: none; border-radius: 4px; font-size: 12px; color: var(--text-secondary); cursor: pointer; margin-left: 8px; transition: all 0.2s; }
+        .copy-btn:hover { background: var(--primary); color: #fff; }
+        .copy-btn.copied { background: var(--success); color: #fff; }
+        .back-to-top { position: fixed; bottom: 30px; right: 30px; width: 48px; height: 48px; background: var(--primary); color: #fff; border: none; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; opacity: 0; visibility: hidden; transition: all 0.3s; box-shadow: var(--shadow-hover); z-index: 100; }
+        .back-to-top.visible { opacity: 1; visibility: visible; }
+        .back-to-top:hover { background: var(--primary-dark); transform: translateY(-3px); }
+        footer { background: #fff; padding: 40px 0; text-align: center; border-top: 1px solid var(--bg-gray); }
+        .footer-text { font-size: 14px; color: var(--text-light); }
+        .page-bottom { padding: 40px 0; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px; }
+        .related-links { display: flex; gap: 12px; flex-wrap: wrap; }
+        .related-link { padding: 8px 16px; background: var(--bg-light); border-radius: 8px; text-decoration: none; color: var(--primary); font-size: 14px; transition: all 0.2s; }
+        .related-link:hover { background: var(--primary); color: #fff; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-inner">
+            <a href="index.html" class="logo">
+                <svg class="logo-icon" viewBox="0 0 32 32" fill="none"><path d="M16 2L2 14H6V28H26V14H30L16 2Z" fill="#A68A64"/><path d="M12 28V20H20V28" stroke="#F8F5F0" stroke-width="2"/></svg>
+                装修避坑小站
+            </a>
+            <nav>
+                <a href="index.html">首页</a>
+                <a href="doors-windows.html">门窗避坑</a>
+                <a href="materials.html">建材避坑</a>
+                <a href="appliances.html">家电选购</a>
+                <a href="furnishing.html">软装搭配</a>
+                <a href="budget-size.html" class="active">预算尺寸</a>
+            </nav>
+            <button class="menu-toggle" id="menuToggle" aria-label="菜单"><span></span><span></span><span></span></button>
+        </div>
+    </header>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="index.html">首页</a>
+        <a href="doors-windows.html">门窗避坑</a>
+        <a href="materials.html">建材避坑</a>
+        <a href="appliances.html">家电选购</a>
+        <a href="furnishing.html">软装搭配</a>
+        <a href="budget-size.html">预算尺寸</a>
+    </div>
+
+    <main>
+        <div class="page-header">
+            <div class="container">
+                <h1 class="page-title">💰 装修预算 + 全屋尺寸汇总</h1>
+                <p class="page-desc">小白直接抄，不用自己算、不用自己查</p>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="two-columns">
+                <div class="column-card">
+                    <h3 class="column-title">📊 不同装修档次预算（100㎡）</h3>
+                    <div class="table-wrapper">
+                        <table class="data-table">
+                            <thead>
+                                <tr><th>装修档次</th><th>每平造价</th><th>总预算</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>简装</td>
+                                    <td><span class="highlight-warning">600-800元/㎡</span></td>
+                                    <td><span class="highlight-warning">6-8万</span></td>
+                                </tr>
+                                <tr>
+                                    <td>精装</td>
+                                    <td><span class="highlight-warning">1000-1500元/㎡</span></td>
+                                    <td><span class="highlight-warning">10-15万</span></td>
+                                </tr>
+                                <tr>
+                                    <td>轻奢</td>
+                                    <td><span class="highlight-warning">1800-2500元/㎡</span></td>
+                                    <td><span class="highlight-warning">18-25万</span></td>
+                                </tr>
+                                <tr>
+                                    <td>豪华</td>
+                                    <td><span class="highlight-warning">3000元/㎡以上</span></td>
+                                    <td><span class="highlight-warning">30万以上</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="column-card">
+                    <h3 class="column-title">📋 分项预算占比（100㎡）</h3>
+                    <div class="table-wrapper">
+                        <table class="data-table">
+                            <thead>
+                                <tr><th>项目</th><th>占比</th><th>参考价格</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>设计费</td>
+                                    <td>3-5%</td>
+                                    <td>3000-10000元</td>
+                                </tr>
+                                <tr>
+                                    <td>基础施工</td>
+                                    <td>25-30%</td>
+                                    <td>2.5-3万</td>
+                                </tr>
+                                <tr>
+                                    <td>主材（瓷砖/地板等）</td>
+                                    <td>30-35%</td>
+                                    <td>3-4万</td>
+                                </tr>
+                                <tr>
+                                    <td>门窗</td>
+                                    <td>10-15%</td>
+                                    <td>1-1.5万</td>
+                                </tr>
+                                <tr>
+                                    <td>家电家具</td>
+                                    <td>15-20%</td>
+                                    <td>2-3万</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <section class="section">
+                <div class="section-label error">⚠️ 隐形增项清单（提前预防）</div>
+                <ul class="warning-list">
+                    <li>拆改垃圾清运费：报价时说包清运，结账时说垃圾太大量要加钱</li>
+                    <li>材料上楼费：无电梯的老房，材料上楼费另算，每层加钱</li>
+                    <li>门槛石、窗台石：预算时没算，安装时单独计价</li>
+                    <li>刷漆颜色：标配白色，增加颜色每种加几百元</li>
+                    <li>美缝：瓷砖预算时不含美缝，后期单独做要加钱</li>
+                    <li>开关插座：标配数量不够，实际需要更多要加钱</li>
+                    <li>窗帘盒、灯槽：木工阶段没做，后期想做要拆了重做</li>
+                    <li>阳台防水、保温：毛坯房阳台没做防水和保温要加钱</li>
+                    <li>门洞修正：有的墙不直，门洞需要修正要加钱</li>
+                    <li>验收清洁费：装修结束的开荒保洁费用</li>
+                </ul>
+            </section>
+
+            <section class="section" id="sizes">
+                <div class="section-label info">📏 全屋各区域标准尺寸</div>
+
+                <div class="two-columns" style="margin-bottom: 24px;">
+                    <div class="column-card">
+                        <h3 class="column-title">客餐厅尺寸</h3>
+                        <div class="table-wrapper">
+                            <table class="data-table">
+                                <thead>
+                                    <tr><th>项目</th><th>标准尺寸</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td>客厅开间（宽）</td><td><span class="highlight-success">3.6-4.5m</span></td></tr>
+                                    <tr><td>客厅进深</td><td><span class="highlight-success">4.5-6m</span></td></tr>
+                                    <tr><td>沙发到茶几距离</td><td><span class="highlight-success">40-50cm</span></td></tr>
+                                    <tr><td>电视观看距离</td><td><span class="highlight-success">电视英寸×2.5cm</span></td></tr>
+                                    <tr><td>电视中心高度</td><td><span class="highlight-success">100-120cm</span></td></tr>
+                                    <tr><td>餐桌到墙距离</td><td><span class="highlight-success">60cm以上</span></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="column-card">
+                        <h3 class="column-title">卧室尺寸</h3>
+                        <div class="table-wrapper">
+                            <table class="data-table">
+                                <thead>
+                                    <tr><th>项目</th><th>标准尺寸</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td>主卧最小面积</td><td><span class="highlight-success">12㎡以上</span></td></tr>
+                                    <tr><td>次卧最小面积</td><td><span class="highlight-success">9㎡以上</span></td></tr>
+                                    <tr><td>床两侧通道</td><td><span class="highlight-success">各60cm以上</span></td></tr>
+                                    <tr><td>衣柜深度</td><td><span class="highlight-success">55-60cm</span></td></tr>
+                                    <tr><td>床头柜尺寸</td><td><span class="highlight-success">45×45cm</span></td></tr>
+                                    <tr><td>床头灯高度</td><td><span class="highlight-success">150-160cm</span></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="two-columns">
+                    <div class="column-card">
+                        <h3 class="column-title">厨房尺寸</h3>
+                        <div class="table-wrapper">
+                            <table class="data-table">
+                                <thead>
+                                    <tr><th>项目</th><th>标准尺寸</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td>厨房最小面积</td><td><span class="highlight-success">5㎡以上</span></td></tr>
+                                    <tr><td>操作台高度</td><td><span class="highlight-success">80-85cm</span></td></tr>
+                                    <tr><td>操作台深度</td><td><span class="highlight-success">60cm</span></td></tr>
+                                    <tr><td>吊柜高度</td><td><span class="highlight-success">距台面50-60cm</span></td></tr>
+                                    <tr><td>吊柜深度</td><td><span class="highlight-success">30-35cm</span></td></tr>
+                                    <tr><td>灶台到油烟机</td><td><span class="highlight-success">65-75cm</span></td></tr>
+                                    <tr><td>冰箱单侧预留</td><td><span class="highlight-success">50cm以上</span></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="column-card">
+                        <h3 class="column-title">卫生间尺寸</h3>
+                        <div class="table-wrapper">
+                            <table class="data-table">
+                                <thead>
+                                    <tr><th>项目</th><th>标准尺寸</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td>卫生间最小面积</td><td><span class="highlight-success">3-4㎡以上</span></td></tr>
+                                    <tr><td>马桶前方空间</td><td><span class="highlight-success">45cm以上</span></td></tr>
+                                    <tr><td>洗漱台高度</td><td><span class="highlight-success">80-85cm</span></td></tr>
+                                    <tr><td>洗漱台深度</td><td><span class="highlight-success">55-60cm</span></td></tr>
+                                    <tr><td>淋浴区最小</td><td><span class="highlight-success">90×90cm</span></td></tr>
+                                    <tr><td>毛巾杆高度</td><td><span class="highlight-success">120-150cm</span></td></tr>
+                                    <tr><td>纸巾盒高度</td><td><span class="highlight-success">65-70cm</span></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="section-label info">📏 门窗标准尺寸</div>
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <thead>
+                            <tr><th>类型</th><th>门洞尺寸</th><th>门扇尺寸</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>入户门</td><td><span class="highlight-success">96×210cm</span></td><td>90×205cm</td></tr>
+                            <tr><td>卧室门</td><td><span class="highlight-success">88×210cm</span></td><td>80×200cm</td></tr>
+                            <tr><td>厨房门</td><td><span class="highlight-success">80-90×210cm</span></td><td>推拉门按实际</td></tr>
+                            <tr><td>卫生间门</td><td><span class="highlight-success">78×210cm</span></td><td>70×200cm</td></tr>
+                            <tr><td>阳台推拉门</td><td><span class="highlight-success">240×270cm</span></td><td>按设计</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="action-buttons" style="text-align: center;">
+                    <button class="btn btn-primary" onclick="copySizes()">📋 一键复制尺寸表</button>
+                    <button class="btn btn-secondary" onclick="copyBudget()">💾 复制预算模板</button>
+                </div>
+            </section>
+
+            <div class="page-bottom">
+                <a href="index.html" class="btn btn-secondary">← 返回首页</a>
+                <div class="related-links">
+                    <a href="doors-windows.html" class="related-link">门窗避坑</a>
+                    <a href="materials.html" class="related-link">建材避坑</a>
+                    <a href="appliances.html" class="related-link">家电选购</a>
+                    <a href="furnishing.html" class="related-link">软装搭配</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p class="footer-text">专注装修小白干货 · 无广告无推销 · 只做实用避坑指南</p>
+        </div>
+    </footer>
+
+    <button class="back-to-top" id="backToTop" aria-label="回到顶部">↑</button>
+
+    <script>
+        const menuToggle = document.getElementById('menuToggle');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const backToTop = document.getElementById('backToTop');
+        menuToggle.addEventListener('click', () => mobileMenu.classList.toggle('active'));
+        window.addEventListener('scroll', () => { backToTop.classList.toggle('visible', window.scrollY > 300); });
+        backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+        const sizesText = `【装修必看尺寸表】
+客餐厅：
+- 客厅开间：3.6-4.5m
+- 沙发到茶几：40-50cm
+- 电视观看距离：电视英寸×2.5cm
+
+卧室：
+- 主卧最小：12㎡以上
+- 床两侧通道：各60cm以上
+- 衣柜深度：55-60cm
+
+厨房：
+- 操作台高度：80-85cm
+- 吊柜距台面：50-60cm
+- 灶台到油烟机：65-75cm
+
+卫生间：
+- 马桶前方：45cm以上
+- 洗漱台高度：80-85cm
+- 淋浴区最小：90×90cm
+
+门窗：
+- 入户门：96×210cm
+- 卧室门：88×210cm
+- 卫生间门：78×210cm`;
+
+        const budgetText = `【装修预算参考（100㎡）】
+简装：6-8万（600-800元/㎡）
+精装：10-15万（1000-1500元/㎡）
+轻奢：18-25万（1800-2500元/㎡）
+
+分项占比：
+- 设计费：3-5%
+- 基础施工：25-30%
+- 主材：30-35%
+- 门窗：10-15%
+- 家电家具：15-20%`;
+
+        function copyToClipboard(text, btn) {
+            navigator.clipboard.writeText(text).then(() => {
+                btn.textContent = '已复制！';
+                btn.classList.add('copied');
+                setTimeout(() => {
+                    btn.textContent = btn.dataset.original;
+                    btn.classList.remove('copied');
+                }, 2000);
+            });
+        }
+
+        function copySizes() {
+            const btn = document.querySelector('[onclick="copySizes()"]');
+            btn.dataset.original = btn.textContent;
+            copyToClipboard(sizesText, btn);
+        }
+
+        function copyBudget() {
+            const btn = document.querySelector('[onclick="copyBudget()"]');
+            btn.dataset.original = btn.textContent;
+            copyToClipboard(budgetText, btn);
+        }
+    </script>
+</body>
+</html>

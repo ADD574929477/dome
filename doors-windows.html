@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>门窗避坑指南 | 居家装修避坑小站</title>
+    <meta name="description" content="断桥铝封窗、入户门、厨卫门避坑指南，专为装修小白整理，型材厚度、玻璃配置、五金选购、安装套路全拆解">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #A68A64;
+            --primary-dark: #927758;
+            --bg-light: #F8F5F0;
+            --bg-gray: #E9E9E9;
+            --warning: #E67E22;
+            --success: #27AE60;
+            --text-main: #333333;
+            --text-secondary: #666666;
+            --text-light: #999999;
+            --shadow: 0 2px 8px rgba(0,0,0,0.08);
+            --shadow-hover: 0 4px 16px rgba(0,0,0,0.12);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 50px; }
+        @media (max-width: 768px) { .container { padding: 0 15px; } }
+
+        header {
+            position: fixed; top: 0; left: 0; right: 0;
+            background: #fff; box-shadow: var(--shadow); z-index: 1000;
+        }
+
+        .header-inner {
+            max-width: 1200px; margin: 0 auto; padding: 0 50px;
+            height: 64px; display: flex; align-items: center; justify-content: space-between;
+        }
+        @media (max-width: 768px) { .header-inner { padding: 0 15px; } }
+
+        .logo {
+            display: flex; align-items: center; gap: 8px;
+            font-size: 20px; font-weight: 700; color: var(--primary); text-decoration: none;
+        }
+
+        .logo-icon { width: 32px; height: 32px; }
+
+        nav { display: flex; align-items: center; gap: 32px; }
+        @media (max-width: 992px) { nav { display: none; } }
+
+        nav a {
+            color: var(--text-secondary); text-decoration: none; font-size: 15px;
+            transition: color 0.2s; position: relative;
+        }
+        nav a:hover { color: var(--primary); }
+        nav a::after {
+            content: ''; position: absolute; bottom: -4px; left: 0;
+            width: 0; height: 2px; background: var(--primary); transition: width 0.2s;
+        }
+        nav a:hover::after { width: 100%; }
+        nav a.active { color: var(--primary); }
+        nav a.active::after { width: 100%; }
+
+        .menu-toggle {
+            display: none; width: 32px; height: 32px; background: none; border: none;
+            cursor: pointer; flex-direction: column; justify-content: center; align-items: center; gap: 5px;
+        }
+        @media (max-width: 992px) { .menu-toggle { display: flex; } }
+        .menu-toggle span { width: 24px; height: 2px; background: var(--text-main); transition: all 0.3s; }
+
+        .mobile-menu {
+            display: none; position: fixed; top: 64px; left: 0; right: 0;
+            background: #fff; box-shadow: var(--shadow); padding: 20px; z-index: 999;
+        }
+        .mobile-menu.active { display: block; }
+        .mobile-menu a {
+            display: block; padding: 12px 0; color: var(--text-main);
+            text-decoration: none; font-size: 16px; border-bottom: 1px solid var(--bg-gray);
+        }
+        .mobile-menu a:last-child { border-bottom: none; }
+
+        .page-header {
+            margin-top: 64px; padding: 60px 0 40px;
+            background: linear-gradient(135deg, var(--bg-light) 0%, #EDE9E3 100%);
+            text-align: center;
+        }
+
+        .page-title { font-size: 32px; font-weight: 700; color: var(--primary); margin-bottom: 12px; }
+        .page-desc { font-size: 16px; color: var(--text-secondary); max-width: 600px; margin: 0 auto; }
+
+        .section { padding: 40px 0; border-bottom: 1px solid var(--bg-gray); }
+        .section:last-child { border-bottom: none; }
+
+        .section-label {
+            display: inline-flex; align-items: center; gap: 8px;
+            font-size: 20px; font-weight: 700; margin-bottom: 20px;
+        }
+        .section-label.error { color: var(--warning); }
+        .section-label.success { color: var(--success); }
+        .section-label.info { color: var(--primary); }
+
+        .content-list { list-style: none; }
+        .content-list li {
+            padding: 14px 18px; background: #fff; border-radius: 8px;
+            margin-bottom: 10px; box-shadow: var(--shadow); font-size: 15px; line-height: 1.6;
+        }
+        .content-list li:last-child { margin-bottom: 0; }
+
+        .highlight-warning { color: var(--warning); font-weight: 700; }
+        .highlight-success { color: var(--success); font-weight: 700; }
+
+        .table-wrapper { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+        .data-table {
+            width: 100%; border-collapse: collapse; background: #fff;
+            border-radius: 8px; overflow: hidden; box-shadow: var(--shadow); min-width: 500px;
+        }
+        .data-table th, .data-table td {
+            padding: 14px 16px; text-align: left; border-bottom: 1px solid var(--bg-gray);
+        }
+        .data-table th { background: var(--bg-light); font-weight: 600; font-size: 14px; }
+        .data-table td { font-size: 14px; }
+        .data-table tr:last-child td { border-bottom: none; }
+        .data-table tr:hover td { background: #fafafa; }
+
+        .back-to-top {
+            position: fixed; bottom: 30px; right: 30px; width: 48px; height: 48px;
+            background: var(--primary); color: #fff; border: none; border-radius: 50%;
+            cursor: pointer; display: flex; align-items: center; justify-content: center;
+            opacity: 0; visibility: hidden; transition: all 0.3s; box-shadow: var(--shadow-hover); z-index: 100;
+        }
+        .back-to-top.visible { opacity: 1; visibility: visible; }
+        .back-to-top:hover { background: var(--primary-dark); transform: translateY(-3px); }
+
+        footer { background: #fff; padding: 40px 0; text-align: center; border-top: 1px solid var(--bg-gray); }
+        .footer-text { font-size: 14px; color: var(--text-light); }
+
+        .page-bottom {
+            padding: 40px 0; display: flex; align-items: center; justify-content: space-between;
+            flex-wrap: wrap; gap: 20px;
+        }
+        .btn {
+            display: inline-flex; align-items: center; gap: 8px; padding: 12px 24px;
+            font-size: 15px; font-weight: 500; border-radius: 8px; text-decoration: none;
+            transition: all 0.2s; cursor: pointer; border: none;
+        }
+        .btn-primary { background: var(--primary); color: #fff; }
+        .btn-primary:hover { background: var(--primary-dark); }
+        .btn-secondary { background: var(--bg-gray); color: var(--primary); }
+        .btn-secondary:hover { background: #ddd; }
+
+        .related-links { display: flex; gap: 12px; flex-wrap: wrap; }
+        .related-link {
+            padding: 8px 16px; background: var(--bg-light); border-radius: 8px;
+            text-decoration: none; color: var(--primary); font-size: 14px; transition: all 0.2s;
+        }
+        .related-link:hover { background: var(--primary); color: #fff; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-inner">
+            <a href="index.html" class="logo">
+                <svg class="logo-icon" viewBox="0 0 32 32" fill="none">
+                    <path d="M16 2L2 14H6V28H26V14H30L16 2Z" fill="#A68A64"/>
+                    <path d="M12 28V20H20V28" stroke="#F8F5F0" stroke-width="2"/>
+                </svg>
+                装修避坑小站
+            </a>
+            <nav>
+                <a href="index.html">首页</a>
+                <a href="doors-windows.html" class="active">门窗避坑</a>
+                <a href="materials.html">建材避坑</a>
+                <a href="appliances.html">家电选购</a>
+                <a href="furnishing.html">软装搭配</a>
+                <a href="budget-size.html">预算尺寸</a>
+            </nav>
+            <button class="menu-toggle" id="menuToggle" aria-label="菜单">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="index.html">首页</a>
+        <a href="doors-windows.html">门窗避坑</a>
+        <a href="materials.html">建材避坑</a>
+        <a href="appliances.html">家电选购</a>
+        <a href="furnishing.html">软装搭配</a>
+        <a href="budget-size.html">预算尺寸</a>
+    </div>
+
+    <main>
+        <div class="page-header">
+            <div class="container">
+                <h1 class="page-title">🪟 门窗避坑指南</h1>
+                <p class="page-desc">专为装修小白整理，封窗、系统窗、入户门、厨卫门全覆盖</p>
+            </div>
+        </div>
+
+        <div class="container">
+            <section class="section">
+                <div class="section-label error">❌ 避坑黑名单</div>
+                <ul class="content-list">
+                    <li>断桥铝型材壁厚<span class="highlight-warning">低于1.4mm</span>的不选，工程铝材不能家用</li>
+                    <li>玻璃没有<span class="highlight-warning">3C认证标志</span>的绝对不能买，钢化玻璃才有安全保障</li>
+                    <li>隔热条用PVC材质的不选，必须认准<span class="highlight-warning">PA66尼龙隔热条</span></li>
+                    <li>五金件（把手、合页、滑撑）用杂牌的不选，开合次数多易损坏</li>
+                    <li>安装时没有用<span class="highlight-warning">不锈钢膨胀螺丝</span>固定，用塑料膨胀管敷衍</li>
+                    <li>密封胶用普通玻璃胶代替<span class="highlight-warning">中性硅酮密封胶</span>，易老化开裂</li>
+                    <li>防水处理不到位，外墙与窗框接口没做<span class="highlight-warning">防水翻边</span></li>
+                    <li>lowe玻璃当普通玻璃卖，<span class="highlight-warning">lowe层朝外</span>装反了影响隔热效果</li>
+                    <li>型材宽度低于<span class="highlight-warning">70系列</span>的断桥铝，隔热保温效果差</li>
+                    <li>只报单价不报总价，五金配件、防水处理、吊装费另外加钱</li>
+                </ul>
+            </section>
+
+            <section class="section">
+                <div class="section-label success">✅ 正确做法</div>
+                <ul class="content-list">
+                    <li>家用封窗认准：<span class="highlight-success">1.4mm以上壁厚 + 双层钢化中空玻璃 + PA66隔热条</span></li>
+                    <li>型材宽度选择：<span class="highlight-success">南方选70-80系列，北方选60-70系列</span></li>
+                    <li>玻璃配置：<span class="highlight-success">双层中空5mm+12A+5mm以上</span>，临街选夹胶玻璃</li>
+                    <li>五金件认准国产好博（hopo）或进口品牌：<span class="highlight-success">好博、格屋、威必驰</span></li>
+                    <li>安装时窗框<span class="highlight-success">水平垂直误差≤3mm</span>，打发泡胶要饱满</li>
+                    <li>外墙防水做<span class="highlight-success">24小时淋水试验</span>，确认无渗漏再付款</li>
+                    <li>签合同前确认：<span class="highlight-success">总价含五金、防水、吊装、运输</span></li>
+                    <li>lowe玻璃lowe层朝内（<span class="highlight-success">中空层朝向室内</span>）安装</li>
+                </ul>
+            </section>
+
+            <section class="section">
+                <div class="section-label info">💰 预算参考</div>
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>产品类型</th>
+                                <th>价格区间</th>
+                                <th>推荐配置</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>普通断桥铝</td>
+                                <td><span class="highlight-warning">400-600元/㎡</span></td>
+                                <td>60系列，1.2mm壁厚，塑钢五金</td>
+                            </tr>
+                            <tr>
+                                <td>中等断桥铝</td>
+                                <td><span class="highlight-warning">600-900元/㎡</span></td>
+                                <td>70系列，1.4mm壁厚，国产好博五金</td>
+                            </tr>
+                            <tr>
+                                <td>高端系统窗</td>
+                                <td><span class="highlight-warning">900-1500元/㎡</span></td>
+                                <td>80系列，1.6mm壁厚，进口五金，双腔隔热</td>
+                            </tr>
+                            <tr>
+                                <td>入户门（钢质）</td>
+                                <td><span class="highlight-warning">1500-3000元</span></td>
+                                <td>甲级防盗、C级锁芯、双层钢板</td>
+                            </tr>
+                            <tr>
+                                <td>入户门（铸铝）</td>
+                                <td><span class="highlight-warning">3000-8000元</span></td>
+                                <td>铸铝门板，仿铜工艺，豪华款式</td>
+                            </tr>
+                            <tr>
+                                <td>厨卫铝合金门</td>
+                                <td><span class="highlight-warning">600-1200元/套</span></td>
+                                <td>单层8mm钢化玻璃，钛镁铝合金边框</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="section-label info">📏 尺寸标准</div>
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>品类</th>
+                                <th>标准尺寸</th>
+                                <th>备注</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>入户门标准宽度</td>
+                                <td><span class="highlight-success">90cm-100cm</span></td>
+                                <td>一般预留92cm，门洞加2cm</td>
+                            </tr>
+                            <tr>
+                                <td>入户门标准高度</td>
+                                <td><span class="highlight-success">210cm-220cm</span></td>
+                                <td>层高2.7m以上可选220cm</td>
+                            </tr>
+                            <tr>
+                                <td>厨房推拉门宽度</td>
+                                <td><span class="highlight-success">单扇70-80cm</span></td>
+                                <td>两扇推拉预留140-160cm</td>
+                            </tr>
+                            <tr>
+                                <td>卫生间门宽度</td>
+                                <td><span class="highlight-success">70-75cm</span></td>
+                                <td>门洞预留72-77cm</td>
+                            </tr>
+                            <tr>
+                                <td>卧室门标准尺寸</td>
+                                <td><span class="highlight-success">80cm × 200cm</span></td>
+                                <td>门洞预留82cm × 205cm</td>
+                            </tr>
+                            <tr>
+                                <td>阳台推拉门高度</td>
+                                <td><span class="highlight-success">210cm-240cm</span></td>
+                                <td>根据楼层高度和采光需求选择</td>
+                            </tr>
+                            <tr>
+                                <td>窗户下沿离地高度</td>
+                                <td><span class="highlight-success">90-100cm</span></td>
+                                <td>飘窗台面高度约45cm</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <div class="page-bottom">
+                <a href="index.html" class="btn btn-secondary">← 返回首页</a>
+                <div class="related-links">
+                    <a href="materials.html" class="related-link">建材避坑</a>
+                    <a href="appliances.html" class="related-link">家电选购</a>
+                    <a href="furnishing.html" class="related-link">软装搭配</a>
+                    <a href="budget-size.html" class="related-link">预算尺寸</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p class="footer-text">专注装修小白干货 · 无广告无推销 · 只做实用避坑指南</p>
+        </div>
+    </footer>
+
+    <button class="back-to-top" id="backToTop" aria-label="回到顶部">↑</button>
+
+    <script>
+        const menuToggle = document.getElementById('menuToggle');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const backToTop = document.getElementById('backToTop');
+
+        menuToggle.addEventListener('click', () => mobileMenu.classList.toggle('active'));
+
+        window.addEventListener('scroll', () => {
+            backToTop.classList.toggle('visible', window.scrollY > 300);
+        });
+
+        backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    </script>
+</body>
+</html>

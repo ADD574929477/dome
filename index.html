@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>装修不踩坑，小白也能装出省心家 | 居家装修避坑小站</title>
+    <meta name="description" content="专注装修小白干货指南，门窗/建材/家电/软装避坑技巧，预算报价与全屋标准尺寸参考，无广告无推销，只做实用避坑指南">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #A68A64;
+            --primary-dark: #927758;
+            --bg-light: #F8F5F0;
+            --bg-gray: #E9E9E9;
+            --warning: #E67E22;
+            --success: #27AE60;
+            --text-main: #333333;
+            --text-secondary: #666666;
+            --text-light: #999999;
+            --shadow: 0 2px 8px rgba(0,0,0,0.08);
+            --shadow-hover: 0 4px 16px rgba(0,0,0,0.12);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 50px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 15px;
+            }
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: #fff;
+            box-shadow: var(--shadow);
+            z-index: 1000;
+        }
+
+        .header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 50px;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        @media (max-width: 768px) {
+            .header-inner {
+                padding: 0 15px;
+            }
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        @media (max-width: 992px) {
+            nav {
+                display: none;
+            }
+        }
+
+        nav a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 15px;
+            transition: color 0.2s;
+            position: relative;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.2s;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .menu-toggle {
+            display: none;
+            width: 32px;
+            height: 32px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 5px;
+        }
+
+        @media (max-width: 992px) {
+            .menu-toggle {
+                display: flex;
+            }
+        }
+
+        .menu-toggle span {
+            width: 24px;
+            height: 2px;
+            background: var(--text-main);
+            transition: all 0.3s;
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 64px;
+            left: 0;
+            right: 0;
+            background: #fff;
+            box-shadow: var(--shadow);
+            padding: 20px;
+            z-index: 999;
+        }
+
+        .mobile-menu.active {
+            display: block;
+        }
+
+        .mobile-menu a {
+            display: block;
+            padding: 12px 0;
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 16px;
+            border-bottom: 1px solid var(--bg-gray);
+        }
+
+        .mobile-menu a:last-child {
+            border-bottom: none;
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 64px;
+            min-height: 40vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, var(--bg-light) 0%, #EDE9E3 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 80%;
+            height: 200%;
+            background: radial-gradient(ellipse, rgba(166, 138, 100, 0.08) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 50px;
+            position: relative;
+            z-index: 1;
+        }
+
+        @media (max-width: 768px) {
+            .hero-content {
+                padding: 40px 15px;
+            }
+        }
+
+        .hero h1 {
+            font-size: clamp(28px, 5vw, 42px);
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 16px;
+            line-height: 1.3;
+        }
+
+        .hero h1 span {
+            color: var(--primary);
+        }
+
+        .hero-subtitle {
+            font-size: clamp(16px, 2.5vw, 18px);
+            color: var(--text-secondary);
+            margin-bottom: 32px;
+            max-width: 600px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 28px;
+            font-size: 16px;
+            font-weight: 500;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: all 0.2s;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: var(--bg-gray);
+            color: var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background: #ddd;
+            transform: translateY(-2px);
+        }
+
+        /* Category Cards */
+        .section {
+            padding: 60px 0;
+        }
+
+        .section-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 24px;
+            text-align: center;
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        @media (max-width: 992px) {
+            .categories-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 576px) {
+            .categories-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .category-card {
+            background: #fff;
+            border-radius: 8px;
+            padding: 28px;
+            box-shadow: var(--shadow);
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.3s;
+        }
+
+        .category-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .category-icon {
+            font-size: 40px;
+            margin-bottom: 16px;
+        }
+
+        .category-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 8px;
+        }
+
+        .category-desc {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* Articles Grid */
+        .articles-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        @media (max-width: 992px) {
+            .articles-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 576px) {
+            .articles-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .article-link {
+            display: block;
+            padding: 16px 20px;
+            background: #fff;
+            border-radius: 8px;
+            text-decoration: none;
+            color: var(--text-main);
+            font-size: 15px;
+            transition: all 0.2s;
+            box-shadow: var(--shadow);
+        }
+
+        .article-link:hover {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        /* Checklist Preview */
+        .checklist-preview {
+            background: #fff;
+            border-radius: 8px;
+            padding: 32px;
+            box-shadow: var(--shadow);
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--bg-gray);
+        }
+
+        .checklist-item:last-child {
+            border-bottom: none;
+        }
+
+        .checklist-item input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            accent-color: var(--primary);
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .checklist-item label {
+            font-size: 15px;
+            color: var(--text-main);
+            cursor: pointer;
+        }
+
+        .checklist-item.checked label {
+            text-decoration: line-through;
+            color: var(--text-light);
+        }
+
+        /* Content Page Styles */
+        .page-header {
+            margin-top: 64px;
+            padding: 60px 0 40px;
+            background: linear-gradient(135deg, var(--bg-light) 0%, #EDE9E3 100%);
+            text-align: center;
+        }
+
+        .page-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 12px;
+        }
+
+        .page-desc {
+            font-size: 16px;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .content-section {
+            padding: 40px 0;
+            border-bottom: 1px solid var(--bg-gray);
+        }
+
+        .content-section:last-child {
+            border-bottom: none;
+        }
+
+        .section-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .section-label.error {
+            color: var(--warning);
+        }
+
+        .section-label.success {
+            color: var(--success);
+        }
+
+        .section-label.info {
+            color: var(--primary);
+        }
+
+        .content-list {
+            list-style: none;
+        }
+
+        .content-list li {
+            padding: 12px 16px;
+            background: #fff;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            box-shadow: var(--shadow);
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .content-list li:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight-warning {
+            color: var(--warning);
+            font-weight: 700;
+        }
+
+        .highlight-success {
+            color: var(--success);
+            font-weight: 700;
+        }
+
+        /* Table Styles */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .data-table th,
+        .data-table td {
+            padding: 14px 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--bg-gray);
+        }
+
+        .data-table th {
+            background: var(--bg-light);
+            font-weight: 600;
+            color: var(--text-main);
+            font-size: 14px;
+        }
+
+        .data-table td {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .data-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .data-table tr:hover td {
+            background: #fafafa;
+        }
+
+        @media (max-width: 768px) {
+            .table-wrapper {
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            .data-table {
+                min-width: 600px;
+            }
+        }
+
+        /* Back to Top */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 48px;
+            height: 48px;
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+            box-shadow: var(--shadow-hover);
+            z-index: 100;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+        }
+
+        /* Footer */
+        footer {
+            background: #fff;
+            padding: 40px 0;
+            text-align: center;
+            border-top: 1px solid var(--bg-gray);
+        }
+
+        .footer-text {
+            font-size: 14px;
+            color: var(--text-light);
+        }
+
+        /* Two Column Layout */
+        .two-columns {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 32px;
+        }
+
+        @media (max-width: 768px) {
+            .two-columns {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .column-card {
+            background: #fff;
+            border-radius: 8px;
+            padding: 28px;
+            box-shadow: var(--shadow);
+        }
+
+        .column-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 20px;
+        }
+
+        /* Related Links */
+        .related-links {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-top: 24px;
+        }
+
+        .related-link {
+            padding: 10px 20px;
+            background: var(--bg-light);
+            border-radius: 8px;
+            text-decoration: none;
+            color: var(--primary);
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+
+        .related-link:hover {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        /* Copy Button */
+        .copy-btn {
+            padding: 6px 12px;
+            background: var(--bg-gray);
+            border: none;
+            border-radius: 4px;
+            font-size: 12px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            margin-left: 12px;
+            transition: all 0.2s;
+        }
+
+        .copy-btn:hover {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .copy-btn.copied {
+            background: var(--success);
+            color: #fff;
+        }
+
+        /* Section Action */
+        .section-action {
+            text-align: center;
+            margin-top: 32px;
+        }
+
+        /* Mobile adjustments */
+        @media (max-width: 576px) {
+            .section {
+                padding: 40px 0;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        /* Section divider with icon */
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .section-header-icon {
+            font-size: 28px;
+        }
+
+        .section-header h2 {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        /* Checklist styles */
+        .checklist-container {
+            background: #fff;
+            border-radius: 8px;
+            padding: 24px;
+            box-shadow: var(--shadow);
+        }
+
+        .checklist-container li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 14px 0;
+            border-bottom: 1px solid var(--bg-gray);
+        }
+
+        .checklist-container li:last-child {
+            border-bottom: none;
+        }
+
+        .checklist-container input[type="checkbox"] {
+            width: 22px;
+            height: 22px;
+            accent-color: var(--primary);
+            flex-shrink: 0;
+            cursor: pointer;
+        }
+
+        .checklist-container label {
+            font-size: 15px;
+            color: var(--text-main);
+            cursor: pointer;
+            line-height: 1.6;
+        }
+
+        .checklist-container li.checked label {
+            text-decoration: line-through;
+            color: var(--text-light);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-inner">
+            <a href="index.html" class="logo">
+                <svg class="logo-icon" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M16 2L2 14H6V28H26V14H30L16 2Z" fill="#A68A64"/>
+                    <path d="M12 28V20H20V28" stroke="#F8F5F0" stroke-width="2"/>
+                </svg>
+                装修避坑小站
+            </a>
+            <nav>
+                <a href="index.html">首页</a>
+                <a href="doors-windows.html">门窗避坑</a>
+                <a href="materials.html">建材避坑</a>
+                <a href="appliances.html">家电选购</a>
+                <a href="furnishing.html">软装搭配</a>
+                <a href="budget-size.html">预算尺寸</a>
+            </nav>
+            <button class="menu-toggle" id="menuToggle" aria-label="菜单">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="index.html">首页</a>
+        <a href="doors-windows.html">门窗避坑</a>
+        <a href="materials.html">建材避坑</a>
+        <a href="appliances.html">家电选购</a>
+        <a href="furnishing.html">软装搭配</a>
+        <a href="budget-size.html">预算尺寸</a>
+    </div>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <h1>装修不踩坑，<span>小白直接抄作业</span></h1>
+                <p class="hero-subtitle">门窗 / 建材 / 家电 / 软装 避坑干货 + 预算报价 + 全屋标准尺寸</p>
+                <div class="hero-buttons">
+                    <a href="#categories" class="btn btn-primary">新手必看避坑合集</a>
+                    <a href="budget-size.html" class="btn btn-secondary">全屋尺寸速查</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="categories">
+            <div class="container">
+                <h2 class="section-title">六大核心板块</h2>
+                <div class="categories-grid">
+                    <a href="doors-windows.html" class="category-card">
+                        <div class="category-icon">🪟</div>
+                        <h3 class="category-title">门窗避坑</h3>
+                        <p class="category-desc">封窗/入户门/厨卫门套路全拆解</p>
+                    </a>
+                    <a href="materials.html" class="category-card">
+                        <div class="category-icon">🧱</div>
+                        <h3 class="category-title">建材避坑</h3>
+                        <p class="category-desc">瓷砖/防水/乳胶漆/水电材料避坑</p>
+                    </a>
+                    <a href="appliances.html" class="category-card">
+                        <div class="category-icon">📺</div>
+                        <h3 class="category-title">家电选购</h3>
+                        <p class="category-desc">参数解读、智商税避坑、嵌入尺寸</p>
+                    </a>
+                    <a href="furnishing.html" class="category-card">
+                        <div class="category-icon">🛋️</div>
+                        <h3 class="category-title">软装搭配</h3>
+                        <p class="category-desc">窗帘/灯具/家具配色与尺寸避坑</p>
+                    </a>
+                    <a href="budget-size.html" class="category-card">
+                        <div class="category-icon">💰</div>
+                        <h3 class="category-title">预算参考</h3>
+                        <p class="category-desc">每平造价、分项报价、隐形增项</p>
+                    </a>
+                    <a href="budget-size.html#sizes" class="category-card">
+                        <div class="category-icon">📏</div>
+                        <h3 class="category-title">标准尺寸</h3>
+                        <p class="category-desc">客餐厅/卧室/厨房/卫生间预留尺寸</p>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" style="background: #fff;">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-header-icon">🔥</span>
+                    <h2>新手高频必看</h2>
+                </div>
+                <div class="articles-grid">
+                    <a href="doors-windows.html" class="article-link">断桥铝封窗10大陷阱</a>
+                    <a href="materials.html" class="article-link">瓷砖选购5大误区</a>
+                    <a href="appliances.html" class="article-link">冰箱选购避坑指南</a>
+                    <a href="furnishing.html" class="article-link">窗帘褶皱倍数详解</a>
+                    <a href="budget-size.html" class="article-link">装修预算分配表</a>
+                    <a href="budget-size.html#sizes" class="article-link">厨房台面标准高度</a>
+                    <a href="materials.html" class="article-link">防水施工验收标准</a>
+                    <a href="appliances.html" class="article-link">空调匹数对照表</a>
+                    <a href="furnishing.html" class="article-link">无主灯设计避坑</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-header-icon">✅</span>
+                    <h2>装修一步一对照，不漏坑</h2>
+                </div>
+                <div class="checklist-container">
+                    <ul style="list-style: none;">
+                        <li>
+                            <input type="checkbox" id="check1">
+                            <label for="check1">开工前确认装修预算，做好资金分配</label>
+                        </li>
+                        <li>
+                            <input type="checkbox" id="check2">
+                            <label for="check2">拆改前确认墙体承重结构，不要动承重墙</label>
+                        </li>
+                        <li>
+                            <input type="checkbox" id="check3">
+                            <label for="check3">水电改造前确定家具尺寸和电器位置</label>
+                        </li>
+                        <li>
+                            <input type="checkbox" id="check4">
+                            <label for="check4">防水施工后做48小时闭水试验</label>
+                        </li>
+                        <li>
+                            <input type="checkbox" id="check5">
+                            <label for="check5">瓷砖铺贴前确认排版方案，对纹对缝</label>
+                        </li>
+                        <li>
+                            <input type="checkbox" id="check6">
+                            <label for="check6">木工验收检查收口细节和水平度</label>
+                        </li>
+                        <li>
+                            <input type="checkbox" id="check7">
+                            <label for="check7">油漆施工注意底漆不能省，兑水比例要控制</label>
+                        </li>
+                        <li>
+                            <input type="checkbox" id="check8">
+                            <label for="check8">安装阶段逐一验收，避免磕碰和划痕</label>
+                        </li>
+                    </ul>
+                </div>
+                <div class="section-action">
+                    <a href="#" class="btn btn-primary">查看完整清单</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p class="footer-text">专注装修小白干货 · 无广告无推销 · 只做实用避坑指南</p>
+        </div>
+    </footer>
+
+    <button class="back-to-top" id="backToTop" aria-label="回到顶部">↑</button>
+
+    <script>
+        const menuToggle = document.getElementById('menuToggle');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const backToTop = document.getElementById('backToTop');
+
+        menuToggle.addEventListener('click', () => {
+            mobileMenu.classList.toggle('active');
+        });
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+        });
+
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+            const li = checkbox.closest('li');
+            checkbox.addEventListener('change', () => {
+                if (checkbox.checked) {
+                    li.classList.add('checked');
+                } else {
+                    li.classList.remove('checked');
+                }
+                localStorage.setItem('checklist', JSON.stringify(
+                    Array.from(document.querySelectorAll('input[type="checkbox"]')).map(cb => cb.checked)
+                ));
+            });
+
+            const saved = JSON.parse(localStorage.getItem('checklist') || '[]');
+            const index = Array.from(document.querySelectorAll('input[type="checkbox"]')).indexOf(checkbox);
+            if (saved[index]) {
+                checkbox.checked = saved[index];
+                if (saved[index]) li.classList.add('checked');
+            }
+        });
+    </script>
+</body>
+</html>
